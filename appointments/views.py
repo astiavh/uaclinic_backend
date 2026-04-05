@@ -7,6 +7,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.decorators import action
 from datetime import timedelta
+from django.contrib import messages
 
 
 class AppointmentViewSet(viewsets.ModelViewSet):
@@ -60,7 +61,9 @@ class AppointmentViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         # Automatically assigns logged-in user as patient
-        serializer.save(patient=self.request.user)
+        appointment = serializer.save(patient=self.request.user)
+        messages.success(self.request, f"Appointment booked successfully with {appointment.doctor.full_name} on {appointment.date_time.strftime('%B %d, %Y at %I:%M %p')}.")
+        return appointment
 
     def update(self, request, *args, **kwargs):
         # Handles role-based update restrictions and status transitions

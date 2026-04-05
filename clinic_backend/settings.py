@@ -28,7 +28,16 @@ DEBUG = True
 
 ALLOWED_HOSTS = [ ]
 
-CORS_ALLOWED_ORIGINS = [ 'http://127.0.0.1:8000', "http://localhost:8081", ]
+CORS_ALLOWED_ORIGINS = [
+    'http://127.0.0.1:8000',
+    "http://localhost:8081",
+    "http://localhost:19006",
+    "http://127.0.0.1:19006",
+    "http://localhost:19000",
+    "http://127.0.0.1:19000",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
 
 # Application definition
 
